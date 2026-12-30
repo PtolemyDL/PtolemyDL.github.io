@@ -53,17 +53,20 @@ window.addEventListener('hashchange', route)
 route()
 
 function searchEntries() {
-  const entries = [...document.querySelectorAll('.project')].map(link => {
-    const href = link.getAttribute('href')
-    const target = href.startsWith('#') && document.querySelector(href)
-    return [link.querySelector('h3').textContent, href, link.textContent + (target ? target.textContent : '')]
-  })
+  const t = siteLanguage.text
+  const profile = document.querySelector('#profile')
+  const title = profile.querySelector('h2').textContent + ' · ' + profile.querySelector('.solo-photo strong').textContent
+  const entries = [[title, '#profile', t('About me') + ' ' + profile.textContent]]
   for (const project of document.querySelectorAll('#bench article')) {
     entries.push([project.querySelector('h3').textContent, '#' + project.id, project.textContent])
   }
-  const t = siteLanguage.text
-  entries.push([t('In progress'), '#bench', t('Current projects')],
-    [t('About me'), '#profile', document.querySelector('#profile').textContent],
+  entries.push([t('In progress'), '#bench', t('Current projects')])
+  for (const link of document.querySelectorAll('.project')) {
+    const href = link.getAttribute('href')
+    const target = href.startsWith('#') && document.querySelector(href)
+    entries.push([link.querySelector('h3').textContent, href, link.textContent + (target ? target.textContent : '')])
+  }
+  entries.push(
     [t('Curriculum vitae'), '#cv', document.querySelector('#cv').textContent],
     [t('Get in touch'), '#contact', 'contact LinkedIn'])
   return entries

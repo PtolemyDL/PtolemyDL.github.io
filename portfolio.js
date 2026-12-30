@@ -1,21 +1,16 @@
 const home = document.querySelector('#top')
 const pages = [...document.querySelectorAll('.case-page')]
-const homeTitle = document.title
 const menu = document.querySelector('#links')
 const toggle = document.querySelector('.toggle')
 const viewer = document.querySelector('.viewer')
-const dialog = document.querySelector('dialog[aria-label="Search portfolio"]')
+const dialog = document.querySelector('#site-search')
 const query = dialog.querySelector('input')
 const results = document.querySelector('#results')
-const compact = matchMedia('(max-width: 850px)')
-const cvLink = document.querySelector('.mast .cv').cloneNode(true)
-cvLink.className = 'mobile-cv'
-menu.append(cvLink)
+const compact = matchMedia('(max-width: 920px)')
 
 function setMenu(open) {
   menu.classList.toggle('open', open)
   toggle.setAttribute('aria-expanded', String(open))
-  cvLink.hidden = !compact.matches
 }
 setMenu(false)
 compact.addEventListener('change', () => setMenu(false))
@@ -46,7 +41,7 @@ function route() {
   const page = target.closest('.case-page')
   for (const item of pages) item.hidden = item !== page
   home.hidden = Boolean(page)
-  document.title = page?.dataset.title || homeTitle
+  document.title = page?.dataset.title || siteLanguage.homeTitle
   if (target.matches('details')) target.open = true
   if (!target.matches('a, details')) target.tabIndex = -1
   if (viewer?.open) viewer.close()
@@ -57,18 +52,24 @@ function route() {
 window.addEventListener('hashchange', route)
 route()
 
-const entries = [...document.querySelectorAll('.project')].map(link => {
-  const href = link.getAttribute('href')
-  const target = href.startsWith('#') && document.querySelector(href)
-  return [link.querySelector('h3').textContent, href, link.textContent + (target ? target.textContent : '')]
-})
-for (const project of document.querySelectorAll('#bench article')) {
-  entries.push([project.querySelector('h3').textContent, '#' + project.id, project.textContent])
+function searchEntries() {
+  const entries = [...document.querySelectorAll('.project')].map(link => {
+    const href = link.getAttribute('href')
+    const target = href.startsWith('#') && document.querySelector(href)
+    return [link.querySelector('h3').textContent, href, link.textContent + (target ? target.textContent : '')]
+  })
+  for (const project of document.querySelectorAll('#bench article')) {
+    entries.push([project.querySelector('h3').textContent, '#' + project.id, project.textContent])
+  }
+  const t = siteLanguage.text
+  entries.push([t('In progress'), '#bench', t('Current projects')],
+    [t('About me'), '#profile', document.querySelector('#profile').textContent],
+    [t('Curriculum vitae'), '#cv', document.querySelector('#cv').textContent],
+    [t('Get in touch'), '#contact', 'contact LinkedIn'])
+  return entries
 }
-entries.push(['In progress', '#bench', 'Current projects'],
-  ['About me', '#profile', document.querySelector('#profile').textContent],
-  ['Curriculum vitae', '#cv', document.querySelector('#cv').textContent],
-  ['Get in touch', '#contact', 'contact LinkedIn'])
+let entries = searchEntries()
+document.addEventListener('portfolio-language', () => { entries=searchEntries() })
 function search() {
   const words = query.value.trim().toLowerCase().split(/\s+/)
   results.replaceChildren()
@@ -81,7 +82,7 @@ function search() {
   }
   if (!results.childElementCount) {
     const empty = document.createElement('p')
-    empty.textContent = 'No matches. Try “muscle”, “robot”, or “printing”.'
+    empty.textContent = siteLanguage.text('No matches. Try “muscle”, “robot”, or “printing”.')
     results.append(empty)
   }
   results.scrollTop = 0
@@ -94,7 +95,7 @@ document.querySelector('.search').onclick = () => {
 }
 query.oninput = search
 query.onkeydown = event => {
-  if (event.key === 'Enter') results.querySelector('a')?.click()
+  if (event.key === 'Enter' && !event.isComposing) results.querySelector('a')?.click()
 }
 dialog.querySelector('button').onclick = () => dialog.close()
 dialog.onclick = event => {
@@ -106,19 +107,21 @@ const viewport = viewer.querySelector('.viewport')
 const zoom = viewer.querySelector('.zoom')
 function setZoom(value) {
   viewer.classList.toggle('enlarged', value)
-  zoom.textContent = value ? 'Fit image' : 'Zoom in'
+  zoom.textContent = siteLanguage.text(value ? 'Fit image' : 'Zoom in')
   viewport.scrollTo((viewport.scrollWidth - viewport.clientWidth) / 2, 0)
 }
 for (const figure of document.querySelectorAll('.case-figure, .concept figure')) {
   const source = figure.querySelector('img')
-  const label = figure.querySelector('figcaption').textContent
+  const caption = figure.querySelector('figcaption')
   const frame = document.createElement('button')
   frame.className = 'frame'
-  frame.setAttribute('aria-label', 'Enlarge ' + label)
+  const updateLabel = () => frame.setAttribute('aria-label', siteLanguage.text('Enlarge') + ' ' + caption.textContent)
+  updateLabel()
+  document.addEventListener('portfolio-language', updateLabel)
   source.replaceWith(frame)
   frame.append(source)
   frame.onclick = () => {
-    viewer.querySelector('#caption').textContent = label
+    viewer.querySelector('#caption').textContent = caption.textContent
     if (figure.dataset.panel) viewer.dataset.panel = figure.dataset.panel
     else delete viewer.dataset.panel
     image.src = source.src

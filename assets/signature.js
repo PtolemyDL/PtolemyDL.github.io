@@ -6,8 +6,9 @@
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const control = cover.querySelector('.motion')
-  const phrases = cover.querySelector('#disciplines').textContent.split(', ')
-  const lettering = document.createElement('canvas')
+  const disciplines = cover.querySelector('#disciplines')
+  const dotsPerSecond = 18
+  let lettering, runWidth, dotStep
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const glyphs = '·+/*'
   const atlas = document.createElement('canvas')
@@ -21,26 +22,21 @@
   let inView = false, paused = reduced.matches, time = 0, last = 0, frame
   let pointer = null
 
-  // Sample the site typeface once at one pixel per dot. Cache one full run
-  // so scrolling only needs two image draws, with no per-frame typesetting.
-  function buildLettering(step) {
+  // Cache each skill separately so longer lists don't require an oversized canvas.
+  function buildPhrase(phrase, step) {
+    const tile = document.createElement('canvas')
     const mask = document.createElement('canvas')
     const type = mask.getContext('2d')
-    const font = '620 16px Instrument, Arial, sans-serif'
+    const font = siteLanguage.chinese ? '500 18px "PingFang SC", "Microsoft YaHei", sans-serif' : '620 16px Instrument, Arial, sans-serif'
     type.font = font
-    const lengths = phrases.map(word => Math.ceil(type.measureText(word).width) + 37)
-    mask.width = lengths.reduce((sum,n) => sum+n,0)
-    mask.height = 20
+    mask.width = Math.ceil(type.measureText(phrase).width) + 37
+    mask.height = siteLanguage.chinese ? 24 : 20
     type.font = font
-    let left = 0
-    for (const [i,phrase] of phrases.entries()) {
-      type.fillText(phrase,left+32,15)
-      left += lengths[i]
-    }
+    type.fillText(phrase,32,siteLanguage.chinese ? 18 : 15)
     const alpha = type.getImageData(0,0,mask.width,mask.height).data
-    lettering.width = mask.width*step
-    lettering.height = mask.height*step
-    const dots = lettering.getContext('2d')
+    tile.width = mask.width*step
+    tile.height = mask.height*step
+    const dots = tile.getContext('2d')
     const colors = dots.createLinearGradient(0,step*3,0,step*17)
     colors.addColorStop(0,'#ffffff')
     colors.addColorStop(.6,'#d5e7ff')
@@ -60,18 +56,15 @@
     // Echo the four-point star between phrases.
     dots.globalAlpha = 1
     dots.fillStyle = '#609fff'
-    left = 0
-    for (const length of lengths) {
-      for (let y=-5; y<=5; y++) {
-        for (let x=-4; x<=4; x++) {
-          if (Math.abs(x)/4 + Math.abs(y)/5 + Math.abs(x*y)/6 > 1) continue
-          dots.beginPath()
-          dots.arc((left+13.5+x)*step,(9.5+y)*step,step*.42,0,tau)
-          dots.fill()
-        }
+    for (let y=-5; y<=5; y++) {
+      for (let x=-4; x<=4; x++) {
+        if (Math.abs(x)/4 + Math.abs(y)/5 + Math.abs(x*y)/6 > 1) continue
+        dots.beginPath()
+        dots.arc((13.5+x)*step,(mask.height/2-.5+y)*step,step*.42,0,tau)
+        dots.fill()
       }
-      left += length
     }
+    return tile
   }
 
   function buildAtlas() {
@@ -106,7 +99,9 @@
     canvas.width = Math.round(width*dpr)
     canvas.height = Math.round(height*dpr)
     buildAtlas()
-    buildLettering(Math.round(Math.max(2,Math.min(4,width/420))*dpr))
+    dotStep = Math.round(Math.max(2,Math.min(4,width/420))*dpr)
+    lettering = disciplines.textContent.split(', ').map(phrase => buildPhrase(phrase,dotStep))
+    runWidth = lettering.reduce((total,tile) => total + tile.width,0)
     cells = []
     const tilt = -.55
     for (let j=0; j<rows; j++) {
@@ -171,10 +166,14 @@
       }
     }
     ctx.restore()
-    const offset = Math.round((time%68)/68 * lettering.width)
-    const top = Math.round(textY*canvas.height-lettering.height/2)
-    for (let x=-offset; x<canvas.width; x+=lettering.width) {
-      ctx.drawImage(lettering,x,top)
+    // Keep reading speed independent of the number of skills.
+    const offset = Math.round(time * dotsPerSecond * dotStep) % runWidth
+    const top = Math.round(textY*canvas.height-lettering[0].height/2)
+    let x = -offset
+    for (let i=0; x<canvas.width; i++) {
+      const tile = lettering[i % lettering.length]
+      if (x + tile.width > 0) ctx.drawImage(tile,x,top)
+      x += tile.width
     }
   }
 
@@ -192,7 +191,7 @@
     last = 0
     pointer = null
     control.classList.toggle('paused',paused)
-    control.setAttribute('aria-label',paused ? 'Play animation' : 'Pause animation')
+    control.setAttribute('aria-label',siteLanguage.text(paused ? 'Play animation' : 'Pause animation'))
     const playing = inView && !paused && !document.hidden
     if (playing) frame = requestAnimationFrame(tick)
   }
@@ -207,6 +206,7 @@
   control.onclick = () => { paused = !paused; sync() }
   reduced.addEventListener('change',()=>{ paused = reduced.matches; sync() })
   document.addEventListener('visibilitychange',sync)
+  document.addEventListener('portfolio-language',()=>{ resize(); sync() })
   new ResizeObserver(resize).observe(cover)
   document.fonts.ready.then(resize)
   new IntersectionObserver(([entry])=>{ inView = entry.isIntersecting; sync() }).observe(cover)

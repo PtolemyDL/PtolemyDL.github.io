@@ -57,6 +57,15 @@ nav a:hover,.more:hover,.end a:hover,.back-link:hover,.cv-links a:hover,.case-ac
 .icon:hover{background:var(--fog)}
 .icon svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;width:18px}
 .search{margin-left:10px;margin-right:auto}
+.language{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:65px;font-size:14px;font-weight:500;color:var(--ink);border-radius:20px;white-space:nowrap}
+.language svg{height:18px;width:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.language:hover{background:var(--fog)}
+.mobile-contact,.mobile-cv{display:none}
+html[lang="zh-Hans"] body{font-family:Instrument,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.72;letter-spacing:0}
+html[lang="zh-Hans"] :is(h1,h2,h3){letter-spacing:0;line-height:1.32}
+html[lang="zh-Hans"] .intro h1{font-size:clamp(36px,3.75vw,66px);line-height:1.27;font-weight:550}
+html[lang="zh-Hans"] .lead{max-width:32em;text-wrap:balance}
+html[lang="zh-Hans"] .note-body{line-height:1.85}
 .toggle{display:none}
 .button{border-radius:30px;background:var(--fog);padding:0 20px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;transition:background .18s}
 .mast .button{min-height:36px;white-space:nowrap}
@@ -281,7 +290,7 @@ body:has(dialog[open]){overflow:hidden}
  nav{gap:20px}
  .wordmark{margin-right:12px}
 }
-@media(max-width:850px){
+@media(max-width:920px){
  .intro{background-image:url(assets/arc.svg);background-position:center 8px;background-size:min(100%,420px) auto;padding-top:86px}
  .contact::before{background-size:108% 96%}
  nav,.mast .cv{display:none}
@@ -290,6 +299,7 @@ body:has(dialog[open]){overflow:hidden}
  .toggle svg{width:21px}
  .search{margin-left:auto;margin-right:4px}
  nav.open{display:flex;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;background:var(--panel);gap:2px;padding:10px var(--inset) 24px;box-shadow:0 24px 35px #0006;font-size:19px}
+ .mobile-cv{display:block}
  .cover canvas{aspect-ratio:2.54}
  .case-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
  .grid{gap:16px}
@@ -313,6 +323,8 @@ body:has(dialog[open]){overflow:hidden}
  .contact::after{transform:rotate(180deg)}
  .intro h1{font-size:clamp(32px,8vw,46px);margin:24px auto 20px;text-wrap:balance}
  .intro br{display:none}
+ html[lang="zh-Hans"] .intro br{display:block}
+ html[lang="zh-Hans"] .intro h1{font-size:clamp(26px,8vw,36px)}
  .actions{gap:16px;margin-top:26px}
  .button{padding:0 16px}
  .cover canvas{aspect-ratio:1.65}
@@ -335,6 +347,10 @@ body:has(dialog[open]){overflow:hidden}
  .case-meta{gap:22px 18px}
  .case-actions{flex-wrap:wrap}
 }
+@media(max-width:440px){
+ .mast>.primary{display:none}
+ .mobile-contact{display:block}
+}
 @media(max-width:370px){
  :root{--inset:15px}
  .wordmark{gap:4px;font-size:17px}
@@ -346,6 +362,8 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @page{size:letter;margin:0.62in 0.7in}
 @media print{
+ html[lang="zh-Hans"] .cv-document{line-height:1.46}
+ html[lang="zh-Hans"] .cv-continuation~.cv-section{line-height:1.55}
  :root{color-scheme:light;--page:white;--panel:white;--ink:#080808;--fog:#f5f5f5;--muted:#646464;--edge:#e7e7e7}
  .mast,.end,.cv-controls,.skip,dialog{display:none}
  .cv-page{padding:0}

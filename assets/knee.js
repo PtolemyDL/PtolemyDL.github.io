@@ -39,11 +39,12 @@
     get('moment-value').textContent = (angle * stiffness).toFixed(1) + ' N·m'
     get('force-value').textContent = load.toFixed(1) + ' N'
     get('reference-value').textContent = reference.toFixed(1) + ' N'
-    bend.setAttribute('aria-valuetext', angle + ' degrees')
-    arm.setAttribute('aria-valuetext', distance + ' millimetres')
+    bend.setAttribute('aria-valuetext', angle + ' ' + siteLanguage.text('degrees'))
+    arm.setAttribute('aria-valuetext', distance + ' ' + siteLanguage.text('millimetres'))
   }
   line('reference-trace', 'M0 200 L368 ' + plotY(force(50, length)))
   model.addEventListener('input', update)
+  document.addEventListener('portfolio-language', update)
   update()
   model.hidden = false
 })()

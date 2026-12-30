@@ -9,6 +9,7 @@
   <meta name="description" content="Danniel Hu’s engineering portfolio. Medical hardware, automated testing, and personal projects in Toronto, including Chandra, Moru, and ResinPilot.">
   <link rel="icon" type="image/svg+xml" href="assets/star.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="locale.js" defer></script>
   <script src="portfolio.js" defer></script>
   <link rel="stylesheet" href="knee.css">
   <script src="assets/knee.js" defer></script>
@@ -23,12 +24,18 @@
       <a href="#bench">In progress</a>
       <a href="#notes">Notes</a>
       <a href="#profile">About</a>
+      <a class="mobile-cv" href="#cv">View CV</a>
+      <a class="mobile-contact" href="#contact">Get in touch</a>
     </nav>
     <button class="icon search" aria-label="Search portfolio" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
     </button>
     <a class="button cv" href="#cv">View CV</a>
     <a class="button primary" href="#contact">Get in touch</a>
+    <button class="language" type="button" aria-label="切换到简体中文" lang="zh-Hans">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <span>中文</span>
+    </button>
     <button class="icon toggle" aria-controls="links" aria-expanded="false" aria-label="Menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20M2 15h20"/></svg>
     </button>
@@ -43,7 +50,7 @@
     </section>
     <div class="cover">
       <canvas role="img" aria-label="A star and orbit above a wave of blue dots" aria-describedby="disciplines">Star and orbit</canvas>
-      <p hidden id="disciplines">Mechanism design, Motion simulation, 3D printing, Embedded systems, Test automation, Data visualisation, AI-assisted development</p>
+      <p hidden id="disciplines">Mechanical Design, Finite Element Analysis, Computational Fluid Dynamics, Kinematic Analysis, Rapid Prototyping, Embedded Systems, Design Verification, Test Automation, AI-Assisted Engineering, Computational Design, Data Visualization, DFM &amp; DFA</p>
       <button class="motion" type="button" aria-label="Pause animation" hidden>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path d="M4 2l10 6-10 6z"/></svg>
       </button>
@@ -539,7 +546,7 @@
     <a href="https://github.com/PtolemyDL">GitHub ↗</a>
     <a href="https://www.linkedin.com/in/danniel-hu-63b52a1bb">LinkedIn ↗</a>
   </footer>
-  <dialog aria-label="Search portfolio">
+  <dialog id="site-search" aria-label="Search portfolio">
     <div class="query"><input type="search" autofocus aria-label="Search projects and notes" placeholder="Search projects and notes"><button class="icon" aria-label="Close search">×</button></div>
     <div id="results" aria-live="polite"></div>
   </dialog>

@@ -186,7 +186,7 @@ summary:after{content:'+';float:right;font-size:22px;line-height:1}
 details[open] summary:after{content:'−'}
 details p{padding-bottom:24px}
 .about .button,.contact .button{margin-top:30px}
-.contact-copy{background-image:url(assets/contact-orbit.svg);padding:86px var(--inset) 68px}
+.contact-copy{background-image:url(assets/contact-orbit.svg?v=fc7b1ac);padding:86px var(--inset) 68px}
 @media(min-width:921px){
  .contact-copy{max-width:1120px;margin:auto;aspect-ratio:1200 / 485;display:flex;flex-direction:column;align-items:center;justify-content:center}
 }

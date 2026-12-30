@@ -96,7 +96,7 @@ html[lang="zh-Hans"] .note-body{line-height:1.85}
 .tile img{width:100%;height:100%;object-fit:cover;transition:scale .45s ease}
 .project:hover .tile img,.project:focus-visible .tile img{scale:1.035}
 /* Fade the printed patterns towards the centre to keep the hardware clear. */
-#work .tile::after,.study .tile::after,.moru-art::after{
+#work .tile::after,.study .tile::after{
  content:"";position:absolute;inset:0;pointer-events:none;
  background:var(--pattern);
  mask-image:var(--fade,radial-gradient(ellipse closest-side,transparent 46%,#0005 78%,#000 128%))
@@ -141,30 +141,13 @@ html[lang="zh-Hans"] .note-body{line-height:1.85}
 .bench{width:min(1060px,100%);padding:0 var(--inset);margin:clamp(84px,9vw,150px) auto}
 .current{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px;text-align:left}
 .current .tile{aspect-ratio:13/6}
-.concept{display:grid;grid-template-columns:4fr 9fr}
+.concept{display:grid;grid-template-columns:4fr 9fr;grid-template-rows:1fr;background:#000}
 .concept figure{min-width:0;min-height:0;position:relative;isolation:isolate}
 .concept .frame{height:100%;aspect-ratio:auto;border-radius:0;background:transparent}
-.concept figure:last-child::after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:radial-gradient(ellipse 40% 39% at 49% 49%,transparent 88%,#181317a1 120%,#100f14e0 173%)
-}
 .concept .frame:focus-visible{outline-offset:-4px;outline-color:#dce7ff;z-index:1}
 .concept .frame:after{z-index:1;opacity:0;transition:opacity .2s}
 .concept .frame:is(:hover,:focus-visible):after{opacity:1}
-.moru-art{
- display:grid;place-items:center;isolation:isolate;
- --base:radial-gradient(ellipse 75% 115% at 38% 30%,#46633e,#203f31 47%,#0b1d1a 96%);
- --pattern:repeating-linear-gradient(90deg,#cdffd317 0 1px,transparent 1px 7px);
- --fade:linear-gradient(black,transparent 45% 55%,black)
-}
-.moru-art::before{
- content:"";position:absolute;inset:0;z-index:-1;
- background:url(assets/moru.svg) center/cover;opacity:.42
-}
-.moru-art img{
- width:26%;height:auto;border-radius:23%;z-index:1;
- box-shadow:0 16px 28px -8px #0008,0 3px 6px #0003
-}
+.concept.moru-art{grid-template-columns:1fr}
 .current h3{margin:20px 0 9px;font-size:24px}
 .current h3 span{margin-left:6px;font-size:14px;letter-spacing:0;color:var(--muted)}
 .current p{max-width:46ch;text-wrap:pretty}
@@ -240,7 +223,7 @@ dt{font-size:14px;margin-bottom:8px}
 .viewer{width:min(1280px,96vw);max-width:96vw;max-height:96dvh;padding:0;border-radius:12px}
 .viewer-tools{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:14px}
 .viewer-tools button{flex-shrink:0}
-.viewer-tools span{margin-right:auto}
+.viewer-tools span{margin-right:auto;line-height:1.4}
 .viewer-tools .close{font-size:26px}
 .viewport{overflow:auto;max-height:75dvh;background:var(--fog)}
 .viewport img{width:100%;height:75dvh;object-fit:contain;cursor:zoom-in}

@@ -73,8 +73,8 @@ html[lang="zh-Hans"] .note-body{line-height:1.85}
 .primary{background:var(--ink);color:var(--page)}
 .primary:hover{background:#dfe3ee}
 .intro,.bench,.group,.contact,.about,.case-hero{text-align:center}
-.orbit{background:url(assets/orbit.svg) center/min(100%,1540px) 100% no-repeat}
-.intro{padding:clamp(72px,6.8vw,130px) var(--inset) clamp(58px,5vw,100px)}
+.orbit{background-position:center;background-repeat:no-repeat;background-size:min(100%,1540px) 100%}
+.intro{background-image:url(assets/orbit.svg);padding:clamp(72px,6.8vw,130px) var(--inset) clamp(58px,5vw,100px)}
 .label{line-height:22px}
 .intro h1{margin:30px auto 24px}
 .lead{max-width:490px;margin:auto;text-wrap:balance}
@@ -186,7 +186,7 @@ summary:after{content:'+';float:right;font-size:22px;line-height:1}
 details[open] summary:after{content:'−'}
 details p{padding-bottom:24px}
 .about .button,.contact .button{margin-top:30px}
-.contact-copy{padding:86px var(--inset) 68px}
+.contact-copy{background-image:url(assets/contact-orbit.svg);padding:86px var(--inset) 68px}
 @media(min-width:921px){
  .contact-copy{max-width:1120px;margin:auto;aspect-ratio:1200 / 485;display:flex;flex-direction:column;align-items:center;justify-content:center}
 }
@@ -298,7 +298,8 @@ body:has(dialog[open]){overflow:hidden}
  .wordmark{margin-right:12px}
 }
 @media(max-width:920px){
- .orbit{background-image:url(assets/arc.svg);background-position:center 8px;background-size:min(100%,420px) auto;padding-top:86px}
+ .intro{background-image:url(assets/arc.svg);background-position:center 8px;background-size:min(100%,420px) auto;padding-top:86px}
+ .contact-copy{background-position:center top;background-size:min(100%,480px) 108px;padding-top:122px}
  nav,.mast .cv{display:none}
  .mast{gap:4px}
  .toggle{display:grid;margin-right:-7px}
@@ -324,8 +325,8 @@ body:has(dialog[open]){overflow:hidden}
  :root{--inset:20px}
  .wordmark{font-size:19px;margin:0}
  .mast .button{padding:0 14px;font-size:13px}
- .orbit{padding-top:80px;padding-bottom:48px}
- .contact-copy{padding-top:98px}
+ .orbit{padding-bottom:48px}
+ .intro{padding-top:80px}
  .intro h1,.contact h2{font-size:clamp(32px,8vw,46px)}
  .intro h1{margin:24px auto 20px;text-wrap:balance}
  .intro br{display:none}

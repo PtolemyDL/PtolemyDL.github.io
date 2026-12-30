@@ -25,7 +25,7 @@ const siteLanguage = (() => {
     "Pause animation": "暂停动画",
     "Three CAD views of Chandra’s exterior, with both light rings shown in amber": "Chandra 外形的三个 CAD 视图，琥珀色标出内外两圈灯带",
     "Chandra · Simplified exterior model, drawn in FreeCAD": "Chandra · 用 FreeCAD 绘制的简化外形模型",
-    "Satin silver Chandra with thin amber light rings on its inner and outer edges": "缎面银色的 Chandra，内外边缘各有一圈琥珀色灯带",
+    "Chandra seen from above, with brushed aluminum and two amber lights tracing the inner and outer rims": "从上方看 Chandra 的拉丝铝外壳，内外边缘各有一圈琥珀色灯带",
     "Chandra · AI-assisted concept render": "Chandra · AI 辅助概念效果图",
     "Early concept": "概念探索",
     "Chart study": "图表设计探索",

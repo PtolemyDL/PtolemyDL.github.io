@@ -78,7 +78,7 @@ const siteLanguage = (() => {
     "Design notes": "设计笔记",
     "Engineering practice": "工程实践",
     "As a mechanical systems engineer at": "我在",
-    "/ DropLab, I design microfluidic valves, pumps and manifolds for handheld diagnostic instruments. I integrate these components with sensors, actuators and thermal controls.": "/ DropLab 担任机械系统工程师，负责手持式诊断仪器中微流控阀、泵和集成流路板的设计，并将这些部件与传感器、执行器及温控系统集成。",
+    ", I design microfluidic valves, pumps and manifolds for handheld diagnostic instruments. I integrate these components with sensors, actuators and thermal controls.": " 担任机械系统工程师，负责手持式诊断仪器中微流控阀、泵和集成流路板的设计，并将这些部件与传感器、执行器及温控系统集成。",
     "For quality assurance (QA), I design jigs, fixtures and automated test setups. To assess seal durability, I run repeated pressure cycles and compare the pressure traces across prototypes with different seal geometries.": "在质量保证（QA）工作中，我设计工装夹具并搭建自动化测试平台。评估密封件耐久性时，我对不同密封结构的原型进行循环压力测试，比较各版本的压力曲线。",
     "I use Codex and Cursor to develop test scripts and web applications for comparing simulated waveforms, inspecting 3D assemblies and documenting test results. I verify the analysis against raw measurements and physical prototypes.": "我使用 Codex 和 Cursor 开发测试脚本与网页应用，用于对比仿真波形、检查三维装配关系和记录测试结果，并依据原始测量数据与实体原型复核分析结论。",
     "Rapid prototyping and manufacturing": "快速原型开发与制造",

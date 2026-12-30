@@ -42,7 +42,7 @@
   </header>
   <div id="content" tabindex="-1">
   <main id="top">
-    <section class="intro">
+    <section class="intro orbit">
       <p class="label">Mechanical &amp; biomedical engineering</p>
       <h1>I build hardware and the<br> software that tests it</h1>
       <p class="lead">I’m Danniel Hu, an engineer in Toronto. At Wireframe&nbsp;/&nbsp;DropLab, I design handheld diagnostic devices and build automated tests to find out how well each prototype works.</p>
@@ -51,9 +51,11 @@
     <div class="cover">
       <canvas role="img" aria-label="A star and orbit above a wave of blue dots" aria-describedby="disciplines">Star and orbit</canvas>
       <p hidden id="disciplines">Mechanical Design, Finite Element Analysis, Computational Fluid Dynamics, Kinematic Analysis, Rapid Prototyping, Embedded Systems, Design Verification, Test Automation, AI-Assisted Engineering, Computational Design, Data Visualization, DFM &amp; DFA</p>
-      <button class="motion" type="button" aria-label="Pause animation" hidden>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path d="M4 2l10 6-10 6z"/></svg>
-      </button>
+      <template id="motion-control">
+        <button class="motion" type="button" aria-label="Pause animation">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path d="M4 2l10 6-10 6z"/></svg>
+        </button>
+      </template>
     </div>
     <section class="bench" id="bench">
       <h2>In progress</h2>
@@ -144,9 +146,14 @@
       <a class="button" href="#cv">View my CV</a>
     </section>
     <section class="contact" id="contact">
-      <h2>Get in touch</h2>
-      <p>Have a question about one of my projects?</p>
-      <a class="button primary" href="https://www.linkedin.com/in/danniel-hu-63b52a1bb" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+      <div class="contact-copy orbit">
+        <h2>Get in touch</h2>
+        <p>Have a question about one of my projects?</p>
+        <a class="button primary" href="https://www.linkedin.com/in/danniel-hu-63b52a1bb" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+      </div>
+      <div class="contact-art">
+        <canvas aria-hidden="true"></canvas>
+      </div>
     </section>
   </main>
   <main hidden class="case-page" id="project-semg" data-title="Handheld sEMG Device — Danniel Hu">

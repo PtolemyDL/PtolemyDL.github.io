@@ -82,7 +82,7 @@ html[lang="zh-Hans"] .note-body{line-height:1.85}
 .more:after,.query+div a:after{content:"";display:inline-block;width:6px;height:6px;border:solid;border-width:1.3px 1.3px 0 0;transform:translateY(-1px) rotate(45deg);margin-left:7px}
 .cover,.contact-art{position:relative;max-width:2048px;margin:auto}
 .cover canvas,.contact-art canvas{display:block;width:100%;height:auto;aspect-ratio:3.36;mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
-.cover:not(.ready) canvas,.contact-art:not(.ready) canvas{background:url(assets/star.svg) center/auto 60% no-repeat;filter:brightness(0) invert(1)}
+.cover:not(.ready) canvas{background:url(assets/star.svg) center/auto 60% no-repeat;filter:brightness(0) invert(1)}
 .motion{position:absolute;right:var(--inset);bottom:0;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:#aeb8cc}
 .motion:is(:hover,:focus-visible){color:white;background:#ffffff12}
 .motion svg{width:13px;fill:currentColor}
@@ -191,6 +191,10 @@ details p{padding-bottom:24px}
  .contact-copy{max-width:1120px;margin:auto;aspect-ratio:1200 / 485;display:flex;flex-direction:column;align-items:center;justify-content:center}
 }
 .contact-art canvas{height:clamp(164px,17vw,320px)}
+.contact-art:not(.ready)::before{
+ content:"";position:absolute;inset:0;margin:auto;height:70%;aspect-ratio:1;border-radius:50%;
+ background:linear-gradient(40deg,#fff,#8bbcff);mask-image:radial-gradient(circle at 71% 36%,transparent 48%,#000 49%)
+}
 .end{gap:24px;flex-wrap:wrap;padding:60px var(--inset) 40px}
 .end a:first-child{margin-right:auto}
 /* Project and article pages */

@@ -1,4 +1,4 @@
-// Each cell samples the star, its orbit and a pair of travelling waves.
+// Each cell samples the star or crescent and a pair of travelling waves.
 // Cache the glyphs at the current device scale instead of typesetting every frame.
 ;(() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -19,6 +19,7 @@
     if (!ctx) return
     const control = controls.content.firstElementChild.cloneNode(true)
     cover.append(control)
+    const isMoon = cover.matches('.contact-art')
     const disciplines = cover.querySelector('#disciplines')
     const dotsPerSecond = 18
     let lettering, runWidth, dotStep
@@ -29,13 +30,47 @@
     const clamp = n => Math.max(0, Math.min(1,n))
     const ramp = [[23,26,34],[45,52,68],[33,69,139],[44,106,223],[80,149,255],[161,200,255],[248,251,255]]
     const shades = 48
-    const starY = disciplines ? .35 : .5
-    const starScale = disciplines ? .78 : 1
+    const centerY = disciplines ? .35 : .5
+    const scale = disciplines ? .78 : 1
     const textY = .83
     const waveEnd = disciplines ? textY - .075 : 1
     let cols, rows, cellW, cellH, cells, aspect
     let inView = false, time = 0, last = 0, frame
     let pointer = null
+
+    // Position the small stars relative to the crescent, independent of banner width.
+    const stars = [
+      [.155, -.10, .073],
+      [.308, -.22, .038],
+      [.465, .09, .049],
+      [-.406, -.17, .051],
+      [-.345, .27, .036]
+    ]
+    const smallStar = new Path2D('M0 -7 Q.4 -.6 5 0 Q.4 .6 0 7 Q-.4 .6 -5 0 Q-.4 -.6 0 -7Z')
+    const sparkle = new Path2D()
+    if (isMoon) {
+      for (let y=-7; y<=7; y++) {
+        for (let x=-5; x<=5; x++) {
+          if (Math.abs(x)/5 + Math.abs(y)/7 + Math.abs(x*y)/9 > 1) continue
+          sparkle.moveTo(x+.44,y)
+          sparkle.arc(x,y,.44,0,tau)
+        }
+      }
+    }
+
+    function drawStars(t) {
+      ctx.save()
+      const h = canvas.height
+      stars.forEach(([x,y,r],i) => {
+        const pulse = .5+.5*Math.sin(t*(2+i*.5)+i*2.7)
+        const size = h*r*(.9+.1*pulse)/7
+        ctx.setTransform(size,0,0,size,canvas.width/2+x*h,(.5+y)*h)
+        ctx.globalAlpha = i ? .43+.57*pulse : .8+.2*pulse
+        ctx.fillStyle = i%2 ? '#9ac0ff' : '#f0f6ff'
+        ctx.fill(i ? smallStar : sparkle)
+      })
+      ctx.restore()
+    }
 
     // Cache each skill separately so longer lists don't require an oversized canvas.
     function buildPhrase(phrase, step) {
@@ -104,7 +139,7 @@
       if (!width || !height) return
       const dpr = Math.min(2, devicePixelRatio || 1)
       aspect = width/height
-      // Subdivide the page's dot grid for the finer detail in the star.
+      // Subdivide the page's dot grid for the finer detail in the artwork.
       const pitch = parseFloat(getComputedStyle(cover).getPropertyValue('--pitch')) || 18
       const step = pitch / (width < 540 ? 6 : width < 960 ? 4 : 3)
       cellW = Math.round(step*dpr)
@@ -123,19 +158,28 @@
       const tilt = -.55
       for (let j=0; j<rows; j++) {
         for (let i=0; i<cols; i++) {
-          const x = ((i+.5)/cols-.5)*aspect/starScale
-          const y = ((j+.5)/rows-starY)/starScale
+          const x = ((i+.5)/cols-.5)*aspect/scale
+          const y = ((j+.5)/rows-centerY)/scale
           const u = x*Math.cos(tilt)+y*Math.sin(tilt)
           const v = y*Math.cos(tilt)-x*Math.sin(tilt)
-          // Curved four-point star and tilted elliptical track in height units.
-          const a = Math.abs(x)/.313
-          const b = Math.abs(y)/.387
-          const star = clamp(.5 + (1-a-b-5*a*b)*13 / Math.hypot(1+5*a,1+5*b))
-          const dist = Math.abs(Math.hypot(u/.409,v/.143)-1)
-          const orbit = clamp((.16-dist)*11)
+          let shape, orbit = 0
+          if (isMoon) {
+            // Cut an offset disc from the moon, softening both edges by one grid cell.
+            const rim = .354 - Math.hypot(x-.034,y+.007)
+            const cut = Math.hypot(x-.184,y+.106) - .329
+            const coverage = clamp(.5 + Math.min(rim,cut)*rows)
+            shape = coverage * (1.1 - .43*clamp(rim/.18))
+          } else {
+            // Curved four-point star and tilted elliptical track in height units.
+            const a = Math.abs(x)/.313
+            const b = Math.abs(y)/.387
+            shape = clamp(.5 + (1-a-b-5*a*b)*13 / Math.hypot(1+5*a,1+5*b))
+            const dist = Math.abs(Math.hypot(u/.409,v/.143)-1)
+            orbit = clamp((.16-dist)*11)
+          }
           const seed = Math.sin(i*12.9898+j*78.233)*43758.5453
           const fade = clamp(((j+.5)/rows)*9) * clamp((waveEnd-(j+.5)/rows)*5)
-          cells.push({x,y,u,v,star,orbit,seed:seed-Math.floor(seed),speed:.45+Math.abs(Math.cos(seed*75))*.42,fade})
+          cells.push({x,y,u,v,shape,orbit,seed:seed-Math.floor(seed),speed:.45+Math.abs(Math.cos(seed*75))*.42,fade})
         }
       }
       draw()
@@ -144,8 +188,8 @@
 
     function draw() {
       const t = time*tau/14
-      const moonU = .409*Math.cos(t-.47)
-      const moonV = .143*Math.sin(t-.47)
+      const satelliteU = .409*Math.cos(t-.47)
+      const satelliteV = .143*Math.sin(t-.47)
       ctx.clearRect(0,0,canvas.width,canvas.height)
       ctx.save()
       ctx.scale(canvas.width/(cols*cellW),canvas.height/(rows*cellH))
@@ -156,22 +200,22 @@
         const spread = .07+.088*Math.sin(x*2.7+t)
         const falloff = .21+.79*clamp((Math.abs(x)-.27)*3.6)
         for (let j=0; j<rows; j++) {
-          const {y,u,v,star,orbit,seed,speed,fade} = cells[j*cols+i]
+          const {y,u,v,shape,orbit,seed,speed,fade} = cells[j*cols+i]
           const drift = Math.floor(time*speed+seed*13)
           const noise = (seed*671+drift*.381966)%1
           const wave = (y-center)/(.038+Math.abs(spread))
           const crest = Math.abs(y-center-spread)
           const light = falloff*(.43/(1+wave*wave)+.39/(1+crest*crest*800))
-          const glow = Math.max(0,1-((u-moonU)**2+(v-moonV)**2)/.006)
+          const glow = isMoon ? 0 : Math.max(0,1-((u-satelliteU)**2+(v-satelliteV)**2)/.006)
           // Leave the rest of the canvas clear so the same dots run through the wave.
           const signal = fade*light
           let brightness = signal*clamp((signal-seed*.21)*6)*(1+noise*.42)
           // Thin alternate cells towards the wave edges, retaining the crest.
           if ((i+j)%2) brightness *= .3 + .7*clamp(signal)
           let glyph = noise < .26 && signal > .32 ? 1 : 0
-          if (star || orbit || glow) {
+          if (shape || orbit || glow) {
             const pulse = .5+.5*Math.sin(12*x-7*y-t*3)
-            brightness = Math.max(brightness,star*(.88+.12*pulse),orbit*(.74+.15*pulse),glow*1.6)
+            brightness = Math.max(brightness,shape*(.88+.12*pulse),orbit*(.74+.15*pulse),glow*1.6)
             glyph = noise<.44 ? 1 : noise<.78 ? 3 : 2
           }
           if (pointer) {
@@ -183,6 +227,7 @@
         }
       }
       ctx.restore()
+      if (isMoon) drawStars(t)
       if (!disciplines) return
       // Keep reading speed independent of the number of skills.
       const offset = Math.round(time * dotsPerSecond * dotStep) % runWidth
@@ -216,7 +261,7 @@
     canvas.addEventListener('pointermove',e => {
       if (paused) return
       const rect = canvas.getBoundingClientRect()
-      pointer = {x:(e.clientX-rect.left-rect.width/2)/rect.height/starScale,y:((e.clientY-rect.top)/rect.height-starY)/starScale}
+      pointer = {x:(e.clientX-rect.left-rect.width/2)/rect.height/scale,y:((e.clientY-rect.top)/rect.height-centerY)/scale}
     })
     for (const event of ['pointerleave','pointercancel','pointerup']) {
       canvas.addEventListener(event,()=>{ pointer = null })

@@ -152,15 +152,12 @@ html[lang="zh-Hans"] .note-body{line-height:1.85}
 .current h3{margin:20px 0 9px;font-size:24px}
 .current h3 span{margin-left:6px;font-size:14px;letter-spacing:0;color:var(--muted)}
 .current p{max-width:46ch;text-wrap:pretty}
-.about>p{text-align:left}
 .split{display:grid;grid-template-columns:1fr .88fr;align-items:center;gap:7%;max-width:1030px;text-align:left;margin:60px auto}
 .split .wrap{margin:0}
 .split h1{font-size:clamp(42px,4.3vw,68px)}
 .study .tile{border-radius:10px}
 .study figcaption{font-size:12px}
 
-.about{width:min(610px,100%);padding:0 24px;margin:0 auto clamp(68px,6vw,96px)}
-.about>p{margin-top:20px;text-wrap:pretty}
 .about p a,.note-body a,.case-copy a{text-decoration:underline;text-underline-offset:3px}
 details{text-align:left;border-bottom:1px solid var(--edge)}
 details:first-of-type{margin-top:36px;border-top:1px solid var(--edge)}
@@ -285,6 +282,27 @@ body:has(dialog[open]){overflow:hidden}
 #results a,#results p{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px}
 #results a:hover{background:var(--fog)}
 #results a:after{flex-shrink:0;margin-right:5px}
+.about{width:min(1140px,100%);padding:clamp(54px,6vw,96px) var(--inset) 0;margin:0 auto}
+.practice{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1fr);gap:clamp(38px,5.3vw,76px);margin-top:44px;align-items:start}
+.practice-copy{text-align:left}
+.practice-copy>p{text-wrap:pretty}
+.practice-copy>p+p{margin-top:20px}
+.solo-photo{width:100%;text-align:left}
+.solo-photo img{width:100%;height:auto;border-radius:9px}
+.solo-photo figcaption{display:flex;gap:3px 12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:12px}
+.solo-photo figcaption strong{color:var(--ink);font-weight:510;font-size:15px}
+@media(max-width:870px){
+ .about{width:min(610px,100%);padding-block:48px 0}
+ .practice{grid-template-columns:1fr;gap:30px;margin-top:30px}
+ .solo-photo{width:min(100%,410px);margin:auto}
+ .solo-photo figcaption{font-size:12px}
+ .solo-photo figcaption strong{font-size:14px}
+}
+.solo-photo .frame{aspect-ratio:3/4;background:#0b0b0d}
+.solo-photo .frame::after{opacity:0;transition:opacity .2s}
+.solo-photo .frame:is(:hover,:focus-visible)::after{opacity:1}
+@media (max-width:390px){.solo-photo figcaption{gap:2px 8px}}
+
 @media(max-width:1030px){
  .intro{background-size:106% 96%}
  .detail{float:none;margin:0 auto 40px}

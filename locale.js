@@ -1,6 +1,10 @@
 // English source phrases map to Simplified Chinese. Keep proper names and tool names intact.
 const siteLanguage = (() => {
   const zh = {
+    "Professional work": "职业实践",
+    "Personal projects in progress": "进行中的个人项目",
+    "Two DropLab SOLO instruments. The upright screen shows a fictional patient and example test results.": "两台 DropLab SOLO 设备。竖立的设备展示虚构患者的检测结果示例。",
+    "Concept screen · Photo by Danniel Hu": "概念界面 · 摄影 Danniel Hu",
     "Danniel Hu — Mechanical Systems Engineer": "Danniel Hu — 机械系统工程师",
     "Danniel Hu, mechanical systems engineer in Toronto. Selected work in microfluidics, robotics, system simulation, rapid prototyping and automated testing.": "Danniel Hu，多伦多机械系统工程师。项目涵盖微流控、机器人、系统仿真、快速原型开发与自动化测试。",
     "Skip to content": "跳至正文",

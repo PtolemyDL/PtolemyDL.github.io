@@ -110,7 +110,44 @@ function setZoom(value) {
   zoom.textContent = siteLanguage.text(value ? 'Fit image' : 'Zoom in')
   viewport.scrollTo((viewport.scrollWidth - viewport.clientWidth) / 2, 0)
 }
-for (const figure of document.querySelectorAll('.case-figure, .concept figure')) {
+const options = viewer.querySelector('.view-options')
+const optionsForFigure = new Map()
+function showFigure(figure) {
+  const source = figure.querySelector('img')
+  viewer.querySelector('#caption').textContent = figure.querySelector('figcaption').textContent
+  if (figure.dataset.panel) viewer.dataset.panel = figure.dataset.panel
+  else delete viewer.dataset.panel
+  options.hidden = !optionsForFigure.has(figure)
+  for (const [item, button] of optionsForFigure) {
+    button.setAttribute('aria-pressed', String(item === figure))
+  }
+  image.alt = source.alt
+  image.src = source.src
+  if (!viewer.open) viewer.showModal()
+  setZoom(false)
+}
+for (const figure of document.querySelectorAll('#chandra [data-view]')) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  const label = () => { button.textContent = siteLanguage.text(figure.dataset.view) }
+  label()
+  document.addEventListener('portfolio-language', label)
+  button.onclick = () => showFigure(figure)
+  options.append(button)
+  optionsForFigure.set(figure, button)
+}
+viewer.addEventListener('keydown', event => {
+  if (options.hidden || viewer.classList.contains('enlarged')) return
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+  event.preventDefault()
+  const current = options.querySelector('[aria-pressed=true]')
+  const next = event.key === 'ArrowLeft'
+    ? current.previousElementSibling || options.lastElementChild
+    : current.nextElementSibling || options.firstElementChild
+  next.click()
+  next.focus()
+})
+for (const figure of document.querySelectorAll('.case-figure, .concept figure:not([hidden])')) {
   const source = figure.querySelector('img')
   const caption = figure.querySelector('figcaption')
   const frame = document.createElement('button')
@@ -120,15 +157,7 @@ for (const figure of document.querySelectorAll('.case-figure, .concept figure'))
   document.addEventListener('portfolio-language', updateLabel)
   source.replaceWith(frame)
   frame.append(source)
-  frame.onclick = () => {
-    viewer.querySelector('#caption').textContent = caption.textContent
-    if (figure.dataset.panel) viewer.dataset.panel = figure.dataset.panel
-    else delete viewer.dataset.panel
-    image.src = source.src
-    image.alt = source.alt
-    viewer.showModal()
-    setZoom(false)
-  }
+  frame.onclick = () => showFigure(figure)
 }
 zoom.onclick = image.onclick = () => setZoom(!viewer.classList.contains('enlarged'))
 viewer.querySelector('.close').onclick = () => viewer.close()

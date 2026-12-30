@@ -141,7 +141,8 @@ html[lang="zh-Hans"] .note-body{line-height:1.85}
 .bench{width:min(1060px,100%);padding:0 var(--inset);margin:clamp(84px,9vw,150px) auto}
 .current{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px;text-align:left}
 .current .tile{aspect-ratio:13/6}
-.concept{display:grid;grid-template-columns:4fr 9fr;grid-template-rows:1fr;background:#000}
+.concept{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr;background:#000}
+#chandra .concept figure:first-child img{object-fit:contain}
 .concept figure{min-width:0;min-height:0;position:relative;isolation:isolate}
 .concept .frame{height:100%;aspect-ratio:auto;border-radius:0;background:transparent}
 .concept .frame:focus-visible{outline-offset:-4px;outline-color:#dce7ff;z-index:1}
@@ -221,6 +222,16 @@ dt{font-size:14px;margin-bottom:8px}
 
 .tall .frame img{max-height:660px;object-fit:contain;background:white}
 .viewer{width:min(1280px,96vw);max-width:96vw;max-height:96dvh;padding:0;border-radius:12px}
+.view-options{display:flex;align-items:center;justify-content:center;gap:clamp(6px,3vw,32px);padding:3px 8px;background:#111215}
+.view-options button{position:relative;padding:0 6px;min-width:44px;min-height:44px;color:#acafb7;font-size:clamp(13px,2vw,15px)}
+.view-options button:hover,.view-options button[aria-pressed=true]{color:white}
+.view-options button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 6px 3px;height:2px;background:#ffbb73}
+.view-options button:focus-visible{outline-offset:-2px}
+.viewer:has(.view-options:not([hidden])) .viewport{background:black;max-height:var(--view-height)}
+.viewer:has(.view-options:not([hidden])){--view-height:min(74dvh,calc(96dvh - 146px),96vw)}
+.viewer:has(.view-options:not([hidden])):not(.enlarged) img{height:var(--view-height)}
+.viewer:has(.view-options:not([hidden])) #caption{text-wrap:balance}
+.viewer:not(.enlarged) img[src*="chandra-dual.jpg"]{object-fit:cover;max-width:calc(var(--view-height) * 1.5);margin-inline:auto}
 .viewer-tools{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:14px}
 .viewer-tools button{flex-shrink:0}
 .viewer-tools span{margin-right:auto;line-height:1.4}

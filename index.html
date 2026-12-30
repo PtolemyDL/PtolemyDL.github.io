@@ -8,9 +8,9 @@
   <title>Danniel Hu — Mechanical &amp; Biomedical Engineer</title>
   <meta name="description" content="Danniel Hu’s engineering portfolio. Medical hardware, automated testing, and personal projects in Toronto, including Chandra, Moru, and ResinPilot.">
   <link rel="icon" type="image/svg+xml" href="assets/star.svg">
-  <link rel="stylesheet" href="style.css?v=0a0bea4">
-  <script src="locale.js?v=b434d41" defer></script>
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=52f4c7b">
+  <script src="locale.js?v=2a326c3" defer></script>
+  <script src="portfolio.js?v=1482445" defer></script>
   <link rel="stylesheet" href="knee.css">
   <script src="assets/knee.js" defer></script>
   <script src="assets/signature.js?v=bf70486" defer></script>
@@ -62,13 +62,21 @@
       <div class="current">
         <article id="chandra">
           <div class="tile concept">
-            <figure>
+            <figure data-view="Acrylic">
+              <img src="assets/chandra-acrylic.jpg" loading="lazy" width="1254" height="1254" alt="Chandra’s clear acrylic cover reveals a black circuit board secured to a ribbed frame between two amber light rings">
+              <figcaption hidden>Chandra · Acrylic cover and mount, AI‑assisted concept</figcaption>
+            </figure>
+            <figure data-view="Aluminum">
+              <img src="assets/chandra-dual.jpg?v=b1d1f4d" loading="lazy" width="1536" height="1024" alt="Chandra seen from above, with brushed aluminum and two amber lights tracing the inner and outer rims">
+              <figcaption hidden>Chandra · Brushed aluminum concept, AI-assisted render</figcaption>
+            </figure>
+            <figure hidden data-view="PCB">
+              <img src="assets/chandra-pcb.webp" loading="lazy" width="1440" height="1440" alt="Chandra’s C-shaped black PCB with three switches and gold contacts">
+              <figcaption hidden>Chandra · Main PCB, simplified KiCad layout</figcaption>
+            </figure>
+            <figure hidden data-view="CAD">
               <img src="assets/chandra-views.svg?v=be1b92b" loading="lazy" width="480" height="720" alt="Three CAD views of Chandra’s exterior, with both light rings shown in amber">
               <figcaption hidden>Chandra · Simplified exterior model, drawn in FreeCAD</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/chandra-dual.jpg?v=b1d1f4d" loading="lazy" width="1536" height="1024" alt="Chandra seen from above, with brushed aluminum and two amber lights tracing the inner and outer rims">
-              <figcaption hidden>Chandra · AI-assisted concept render</figcaption>
             </figure>
           </div>
           <h3>Chandra <span>Early concept</span></h3>
@@ -564,11 +572,12 @@
   </dialog>
   <dialog class="viewer" aria-label="Project image">
     <div class="viewer-tools">
-      <span id="caption"></span>
+      <span id="caption" aria-live="polite"></span>
       <button class="button zoom" type="button">Zoom in</button>
       <button class="icon close" type="button" aria-label="Close image">×</button>
     </div>
     <div class="viewport"><img alt=""></div>
+    <div class="view-options" role="group" aria-label="Chandra views" hidden></div>
   </dialog>
 </body>
 </html>

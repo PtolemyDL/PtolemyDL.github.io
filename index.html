@@ -9,7 +9,7 @@
   <meta name="description" content="Danniel Hu, mechanical systems engineer in Toronto. Selected work in microfluidics, robotics, system simulation, rapid prototyping and automated testing.">
   <link rel="icon" type="image/svg+xml" href="assets/star.svg">
   <link rel="stylesheet" href="style.css?v=5e14b6e">
-  <script src="locale.js?v=f56a1af" defer></script>
+  <script src="locale.js?v=6c8e101" defer></script>
   <script src="portfolio.js?v=9eccfcd" defer></script>
   <link rel="stylesheet" href="knee.css">
   <script src="assets/knee.js" defer></script>
@@ -65,11 +65,11 @@
           <figcaption><strong>DropLab SOLO</strong> <span>Concept screen · Photo by Danniel Hu</span></figcaption>
         </figure>
         <div class="practice-copy">
-          <p>As a mechanical systems engineer at <a href="https://wireframe.is/">Wireframe</a>&nbsp;/&nbsp;<a href="https://droplab.co/">DropLab</a>, I design microfluidic valves, pumps and manifolds for handheld diagnostic instruments. I integrate these components with sensors, actuators and thermal controls.</p>
-          <p>For quality assurance (QA), I design jigs, fixtures and automated test setups. To assess seal durability, I run repeated pressure cycles and compare the pressure traces across prototypes with different seal geometries.</p>
-          <p>I use Codex and Cursor to develop test scripts and web applications for comparing simulated waveforms, inspecting 3D assemblies and documenting test results. I verify the analysis against raw measurements and physical prototypes.</p>
-          <details id="process"><summary>Rapid prototyping and manufacturing</summary><p>I use resin and filament 3D printing to check clearances, fit and assembly sequence. I refine the mechanical design based on these trials, specify tolerances and review drawings and bills of materials with suppliers.</p></details>
-          <details id="stack"><summary>Engineering tools and software</summary><p>I use SolidWorks and Fusion 360 for mechanical design, KiCad for PCB layout, and MATLAB and Simulink for system modelling. I automate tests in Python and develop iOS and watchOS apps in Swift. For AI-assisted work, I maintain AGENTS.md instructions and Model Context Protocol (MCP) rules for tool access and verification.</p></details>
+          <p>As a mechanical systems engineer at <a href="https://wireframe.is/">Wireframe</a>&nbsp;/&nbsp;<a href="https://droplab.co/">DropLab</a>, I design the core mechanical module and enclosure for SOLO, a handheld diagnostic instrument. I develop, test and refine its microfluidic valves, pumps and manifolds.</p>
+          <p>For most design iterations, I use AI to build a quick, interactive 2D simulation. I can adjust a valve’s geometry or inlet pressure, compare predicted flow rates and decide which designs to prototype.</p>
+          <p>I print and assemble prototypes, then test them on jigs I build with pressure and temperature sensors. As the engineering contact for our suppliers, I review drawings with them and confirm they can hold the required tolerances.</p>
+          <details id="process"><summary>Prototyping and supplier coordination</summary><p>I apply design for manufacturing and assembly (DFMA) from the first CAD model. I choose SLA or FDM printing based on part size and use the printed parts to check fit, clearances and assembly sequence. I review manufacturing constraints with suppliers and update drawings and bills of materials as the design evolves.</p></details>
+          <details id="stack"><summary>Simulation, testing and engineering tools</summary><p>I use Ansys for finite element analysis (FEA) and OpenFOAM for computational fluid dynamics (CFD). I visualize the resulting flow fields in ParaView.</p><p>With AI, I develop Python test scripts and web apps to compare waveforms, inspect 3D assemblies and document results. For quality assurance (QA), I compare pressure traces over repeated cycles to assess the durability of different seal designs.</p><p>My other tools include SolidWorks and Fusion 360 for mechanical design, MATLAB and Simulink for system modelling, KiCad for PCB layout and Swift for iOS and watchOS development.</p></details>
           <details><summary>Education</summary><p>I hold a BASc in Mechanical Engineering from the University of Waterloo and an MEng in Biomedical Engineering from the University of Toronto.</p></details>
           <details id="name"><summary>The star and orbit</summary><p>The star and orbit represent the two images in my Chinese name, a star and the cosmos.</p></details>
           <a class="button" href="#cv">View my CV</a>
@@ -461,7 +461,7 @@
     <div class="cv-document">
       <div class="cv-controls">
         <a class="back-link" href="#top">← Home</a>
-        <a class="button primary" href="Danniel-Hu-CV.pdf" download>Download CV (PDF)</a>
+        <a class="button primary" href="Danniel-Hu-CV.pdf?v=4142b74" download>Download CV (PDF)</a>
       </div>
       <header class="cv-header">
         <h1>Danniel Hu</h1>
@@ -471,15 +471,15 @@
           <a href="https://github.com/PtolemyDL">GitHub</a>
           <a href="https://www.linkedin.com/in/danniel-hu-63b52a1bb">LinkedIn</a>
         </div>
-        <p class="cv-summary">I design medical hardware and build the software that tests it. I use AI to model how a design might fail, decide what to measure, and document how the prototype performs.</p>
+        <p class="cv-summary">I design mechanical and microfluidic systems, build the equipment to test them and develop software to compare predictions with measurements.</p>
       </header>
 
       <section class="cv-section cv-workflow">
         <h2>AI-assisted engineering</h2>
         <div>
-          <p><strong>Simulation and visualization.</strong> Simulated 129 operating conditions in ngspice. Used Codex to build interactive web apps for comparing circuit waveforms, inspecting 3D assemblies, and checking tolerances.</p>
-          <p><strong>Testing and documentation.</strong> Turned simulated failure cases into bench procedures with expected readings and acceptance criteria. Built a web app that pairs test instructions with a log for measurements and results.</p>
-          <p><strong>Agent and tool control.</strong> Wrote AGENTS.md instructions for agents to check charts against raw data, run independent tests, and document findings. Defined Model Context Protocol (MCP) rules governing how agents use engineering tools.</p>
+          <p><strong>Simulation and visualization.</strong> Built interactive 2D simulations with AI to compare designs. Modelled 129 operating conditions in ngspice and built web apps to compare waveforms and inspect 3D assemblies.</p>
+          <p><strong>Testing and documentation.</strong> Translated simulated failures into bench tests with expected readings and acceptance criteria. Built a web app to record measurements and results alongside each test step.</p>
+          <p><strong>Tool access and verification.</strong> Defined Model Context Protocol (MCP) rules for AI access to engineering tools. Wrote instructions for checking plots against raw data, running independent tests and documenting results.</p>
         </div>
       </section>
 
@@ -490,10 +490,10 @@
             <h3>Mechanical System Engineer</h3>
             <p class="cv-meta">Wireframe / DropLab, Toronto <span>Jul 2025 – Present</span></p>
             <ul>
-              <li>Design fluid paths, mechanisms, and thermal controls for a handheld diagnostic device. Integrate sensors, motors, and electronics into prototypes.</li>
-              <li>Build fixtures and automate pressure, vacuum, seal, thermal, and cycle tests. Log sensor readings to compare design revisions.</li>
-              <li>Use Codex and Cursor to vary CAD parameters, write test scripts, and analyse measurements. Verify changes on physical prototypes.</li>
-              <li>Prepare drawings, tolerances, and bills of materials. Review assembly and fabrication with suppliers.</li>
+              <li>Design SOLO’s core mechanical module and enclosure. Develop, test and refine its microfluidic valves, pumps and manifolds.</li>
+              <li>Run finite element analysis in Ansys and CFD simulations in OpenFOAM. Visualize flow fields in ParaView.</li>
+              <li>Print parts using SLA and FDM, assemble prototypes and build test jigs with pressure and temperature sensors for automated seal, vacuum and cycle tests.</li>
+              <li>Apply design for manufacturing and assembly (DFMA) throughout development. Serve as the engineering contact for suppliers on drawings, tolerances and bills of materials.</li>
             </ul>
           </article>
           <article>
@@ -542,10 +542,10 @@
       <section class="cv-section">
         <h2>Technical skills</h2>
         <dl class="cv-skills">
-          <div><dt>Design and simulation</dt><dd>Fusion 360 (CAD and PCB), SolidWorks, Inventor, FEA, MATLAB, Simulink, ngspice</dd></div>
+          <div><dt>Design and simulation</dt><dd>SolidWorks, Fusion 360, Inventor, KiCad, Ansys (FEA), OpenFOAM (CFD), ParaView, MATLAB, Simulink, ngspice</dd></div>
           <div><dt>Prototyping</dt><dd>FDM and SLA printing, CNC machining, turning, laser cutting</dd></div>
           <div><dt>Electronics and testing</dt><dd>Arduino, Raspberry Pi, ESP32, sensors, motor drivers, oscilloscopes</dd></div>
-          <div><dt>AI integration</dt><dd>Codex, Cursor, AGENTS.md, MCP tool control, agent verification</dd></div>
+          <div><dt>AI integration</dt><dd>Interactive 2D modelling, test automation, MCP access rules, data verification</dd></div>
           <div><dt>Software</dt><dd>Python, Swift, JavaScript, C/C++, SQL, Git, TensorFlow, PyTorch</dd></div>
           <div><dt>Design controls</dt><dd>ISO 13485, ISO 10993, risk management, DHF and DMR documentation</dd></div>
         </dl>

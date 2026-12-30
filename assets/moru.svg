@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+<defs>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<g stroke="#c8f59a" stroke-width="4" stroke-linecap="round">
+<path d="M36 164.8v30.5" stroke-opacity="0.65"/>
+<path d="M44 169.0v30.7" stroke-opacity="0.70"/>
+<path d="M52 173.0v31.0" stroke-opacity="0.75"/>
+<path d="M60 176.5v31.4" stroke-opacity="0.80"/>
+<path d="M68 179.4v32.0" stroke-opacity="0.84"/>
+<path d="M76 181.4v32.9" stroke-opacity="0.88"/>
+<path d="M84 182.4v34.0" stroke-opacity="0.91"/>
+<path d="M92 182.3v35.4" stroke-opacity="0.93"/>
+<path d="M100 181.0v37.3" stroke-opacity="0.94"/>
+<path d="M108 178.5v39.7" stroke-opacity="0.94"/>
+<path d="M116 174.8v42.7" stroke-opacity="0.93"/>
+<path d="M124 170.0v46.4" stroke-opacity="0.92"/>
+<path d="M132 164.1v51.0" stroke-opacity="0.89"/>
+<path d="M140 157.4v56.4" stroke-opacity="0.86"/>
+<path d="M148 149.9v62.7" stroke-opacity="0.82"/>
+<path d="M156 141.8v70.0" stroke-opacity="0.77"/>
+<path d="M164 133.5v78.2" stroke-opacity="0.72"/>
+<path d="M172 125.0v87.4" stroke-opacity="0.67"/>
+<path d="M180 116.7v97.3" stroke-opacity="0.62"/>
+<path d="M188 108.8v107.9" stroke-opacity="0.57"/>
+<path d="M196 101.5v118.9" stroke-opacity="0.52"/>
+<path d="M204 95.1v130.0" stroke-opacity="0.48"/>
+<path d="M212 89.7v141.0" stroke-opacity="0.44"/>
+<path d="M220 85.4v151.5" stroke-opacity="0.41"/>
+<path d="M228 82.6v161.1" stroke-opacity="0.38"/>
+<path d="M236 81.1v169.6" stroke-opacity="0.37"/>
+<path d="M244 81.0v176.5" stroke-opacity="0.36"/>
+<path d="M252 82.4v181.7" stroke-opacity="0.36"/>
+<path d="M260 85.1v184.9" stroke-opacity="0.38"/>
+<path d="M268 88.9v186.0" stroke-opacity="0.40"/>
+<path d="M276 93.8v184.9" stroke-opacity="0.43"/>
+<path d="M284 99.4v181.7" stroke-opacity="0.46"/>
+<path d="M292 105.5v176.5" stroke-opacity="0.51"/>
+<path d="M300 111.8v169.6" stroke-opacity="0.55"/>
+<path d="M308 118.0v161.1" stroke-opacity="0.60"/>
+<path d="M316 124.0v151.5" stroke-opacity="0.65"/>
+<path d="M324 129.5v141.0" stroke-opacity="0.71"/>
+<path d="M332 134.2v130.0" stroke-opacity="0.76"/>
+<path d="M340 138.0v118.9" stroke-opacity="0.80"/>
+<path d="M348 141.0v107.9" stroke-opacity="0.84"/>
+<path d="M356 143.0v97.4" stroke-opacity="0.88"/>
+<circle cx="364" cy="180" r="1.6" stroke="none" fill="white"/>
+<circle cx="372" cy="180" r="1.6" stroke="none" fill="white"/>
+<circle cx="380" cy="180" r="1.6" stroke="none" fill="white"/>
+<circle cx="388" cy="180" r="1.6" stroke="none" fill="white"/>
+<circle cx="396" cy="180" r="1.6" stroke="none" fill="white"/>
+<circle cx="404" cy="180" r="1.6" stroke="none" fill="white"/>
+<circle cx="412" cy="180" r="1.6" stroke="none" fill="white"/>
+<circle cx="420" cy="180" r="1.6" stroke="none" fill="white"/>
+<circle cx="428" cy="180" r="1.6" stroke="none" fill="white"/>
+<circle cx="436" cy="180" r="1.6" stroke="none" fill="white"/>
+<path d="M444 133.5v53.9" stroke-opacity="0.72"/>
+<path d="M452 132.1v59.8" stroke-opacity="0.67"/>
+<path d="M460 130.2v68.0" stroke-opacity="0.62"/>
+<path d="M468 128.0v78.7" stroke-opacity="0.57"/>
+<path d="M476 125.0v91.9" stroke-opacity="0.52"/>
+<path d="M484 121.4v107.5" stroke-opacity="0.47"/>
+<path d="M492 116.9v125.1" stroke-opacity="0.43"/>
+<path d="M500 111.8v144.0" stroke-opacity="0.40"/>
+<path d="M508 106.2v163.7" stroke-opacity="0.38"/>
+<path d="M516 100.4v183.0" stroke-opacity="0.37"/>
+<path d="M524 94.7v200.8" stroke-opacity="0.36"/>
+<path d="M532 89.5v216.2" stroke-opacity="0.36"/>
+<path d="M540 85.2v228.0" stroke-opacity="0.38"/>
+<path d="M548 82.2v235.5" stroke-opacity="0.40"/>
+<path d="M556 80.7v238.0" stroke-opacity="0.43"/>
+<path d="M564 80.8v235.5" stroke-opacity="0.47"/>
+<path d="M572 82.5v228.0" stroke-opacity="0.51"/>
+<path d="M580 85.5v216.1" stroke-opacity="0.56"/>
+<path d="M588 89.7v200.7" stroke-opacity="0.61"/>
+<path d="M596 94.7v182.8" stroke-opacity="0.66"/>
+<path d="M604 100.1v163.4" stroke-opacity="0.71"/>
+<path d="M612 105.6v143.6" stroke-opacity="0.76"/>
+<path d="M620 110.9v124.4" stroke-opacity="0.81"/>
+<path d="M628 115.9v106.5" stroke-opacity="0.85"/>
+<path d="M636 120.5v90.5" stroke-opacity="0.88"/>
+<path d="M644 124.7v76.7" stroke-opacity="0.91"/>
+<path d="M652 128.6v65.2" stroke-opacity="0.93"/>
+<path d="M660 132.2v55.8" stroke-opacity="0.94"/>
+<path d="M668 135.9v48.5" stroke-opacity="0.94"/>
+<path d="M676 139.6v42.9" stroke-opacity="0.93"/>
+<path d="M684 143.4v38.8" stroke-opacity="0.91"/>
+<path d="M692 147.6v35.9" stroke-opacity="0.89"/>
+<path d="M700 152.0v33.8" stroke-opacity="0.85"/>
+<path d="M708 156.6v32.4" stroke-opacity="0.81"/>
+<path d="M716 161.3v31.5" stroke-opacity="0.77"/>
+<path d="M724 166.0v30.9" stroke-opacity="0.72"/>
+<path d="M732 170.5v30.5" stroke-opacity="0.66"/>
+<path d="M740 174.6v30.3" stroke-opacity="0.61"/>
+<path d="M748 178.3v30.2" stroke-opacity="0.56"/>
+<path d="M756 181.2v30.1" stroke-opacity="0.51"/>
+<path d="M764 183.4v30.0" stroke-opacity="0.47"/>
+</g>
+<rect width="800" height="360" filter="url(#paper)" opacity=".21" style="mix-blend-mode:soft-light"/>
+</svg>

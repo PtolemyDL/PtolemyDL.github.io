@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 368" width="480" height="368" fill="none">
+  <title>Two-branch pneumatic harness concept</title>
+  <defs>
+    <radialGradient id="light" cx="74%" cy="20%" r="85%">
+      <stop stop-color="#292340"/><stop offset="1" stop-color="#12141c"/>
+    </radialGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".8" fill="#c7c5ef" opacity=".22"/></pattern>
+    <linearGradient id="bulb" x2="0" y2="1">
+      <stop stop-color="#5f78a4"/><stop offset=".5" stop-color="#293850"/><stop offset="1" stop-color="#171f2d"/>
+    </linearGradient>
+    <g id="valve" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-13 -10L13 10V-10L-13 10Z" fill="#1c2032"/>
+      <path d="M0 0V-18M-7 -18H7"/>
+    </g>
+    <g id="pair" stroke="currentColor">
+      <g fill="currentColor" fill-opacity=".12">
+        <rect width="91" height="31" rx="14"/>
+        <rect width="91" height="31" y="43" rx="14"/>
+      </g>
+      <path d="M11 9Q14 6 21 6H70Q77 6 80 9M11 52Q14 49 21 49H70Q77 49 80 52" opacity=".65"/>
+      <path d="M0 15.5H-16V58.5H0M-16 37H-31" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="-16" cy="37" r="2.7" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="480" height="368" fill="url(#light)"/>
+  <rect width="480" height="368" fill="url(#dots)"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M31 184C31 163 55 151 82 162L105 175V193L82 206C55 217 31 205 31 184Z" fill="url(#bulb)" stroke="#afc7ef" stroke-width="1.6"/>
+    <path d="M41 177Q52 163 71 168" stroke="#adcaee"/>
+    <rect x="104" y="176" width="15" height="16" rx="2" fill="#37445b" stroke="#adc6ed"/>
+    <path d="M109 177V191M114 177V191" stroke="#afc4e9"/>
+    <path d="M119 184H207M153 184V252" stroke="#d4e2f6" stroke-width="2"/>
+    <path d="M141 252H165M146 258H160M150 264H156" stroke="#afc7ef" stroke-width="1.7"/>
+    <use href="#valve" transform="translate(153 228) rotate(90)" color="#d4e2f6"/>
+    <path d="M207 184V102Q207 93 216 93H317" stroke="#c7a3ff" stroke-width="2"/>
+    <path d="M207 184V266Q207 275 216 275H317" stroke="#7cd7ed" stroke-width="2"/>
+    <circle cx="207" cy="184" r="5" fill="#e1eaff"/>
+    <circle cx="153" cy="184" r="3" fill="#e1eaff"/>
+    <use href="#valve" x="260" y="93" color="#c7a3ff"/>
+    <use href="#valve" x="260" y="275" color="#7cd7ed"/>
+    <use href="#pair" x="348" y="56" color="#c7a3ff"/>
+    <use href="#pair" x="348" y="238" color="#7cd7ed"/>
+  </g>
+  <g fill="#e3e5ee" font-size="15" font-family="Helvetica,Arial,sans-serif" text-anchor="middle">
+    <text x="73" y="139">Hand pump</text>
+    <text x="153" y="291">Release</text>
+    <text x="260" y="128" fill="#d6baff">Valve A</text>
+    <text x="260" y="310" fill="#8fe8f6">Valve B</text>
+    <text x="392" y="38">Thigh pair</text>
+    <text x="392" y="220">Shin pair</text>
+  </g>
+</svg>

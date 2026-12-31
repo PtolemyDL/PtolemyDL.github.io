@@ -3,7 +3,7 @@ const siteLanguage = (() => {
   const zh = {
     "Professional work": "职业实践",
     "Personal projects in progress": "进行中的个人项目",
-    "Two DropLab SOLO instruments. The upright screen shows a fictional patient and example test results.": "两台 DropLab SOLO 设备。竖立的设备展示虚构患者的检测结果示例。",
+    "Two SOLO handheld diagnostic devices from CLEU Diagnostics. The upright screen shows a fictional patient and example test results.": "两台 CLEU Diagnostics 的 SOLO 手持式诊断设备。竖立的设备屏幕上显示虚构患者的资料和检测结果示例。",
     "Concept screen · Photo by Danniel Hu": "概念界面 · 摄影 Danniel Hu",
     "Danniel Hu — Mechanical Systems Engineer": "Danniel Hu — 机械系统工程师",
     "Danniel Hu, mechanical systems engineer in Toronto. Microfluidics, robotics, rapid prototyping and design verification through simulation and automated testing.": "Danniel Hu，多伦多机械系统工程师。工作涵盖微流控、机器人与快速原型制作，通过仿真和自动化测试开展设计验证。",
@@ -77,8 +77,10 @@ const siteLanguage = (() => {
     "The PHANES sit-to-stand mechanism": "PHANES 坐站转换机构设计",
     "Design notes": "设计笔记",
     "Engineering practice": "工程实践",
-    "As a mechanical systems engineer at": "我在",
-    ", I design the core mechanical module and enclosure for SOLO, a handheld diagnostic instrument. I develop, test and refine its microfluidic valves, pumps and manifolds.": " 担任机械系统工程师，负责手持式诊断仪器 SOLO 的核心机械模块与外壳设计，以及微流控阀、泵和集成流路板的设计、测试与优化。",
+    "I work as a mechanical systems engineer at": "我在",
+    "and the engineering design firm": "及工程设计公司",
+    ". For our client": " 担任机械系统工程师。我为 DropLab 的客户",
+    ", I design the core mechanical module and enclosure of SOLO, a handheld diagnostic platform. I also develop, test and refine its microfluidic valves, pumps and manifolds.": " 设计手持式诊断平台 SOLO 的核心机械模块与外壳，并负责微流控阀、泵和集成流路板的设计、测试与优化。",
     "I use AI to build interactive 2D simulations for design verification. For a valve, I can quickly check whether the predicted flow rate stays within specification as inlet pressure changes.": "我借助 AI 快速搭建交互式二维仿真模型，用于设计验证。例如，在不同入口压力下，我会检查阀门的预测流量是否符合设计要求。",
     "I print and assemble prototypes, then test them on jigs I build with pressure and temperature sensors. As the engineering contact for our suppliers, I review drawings with them and confirm they can hold the required tolerances.": "我打印零件、组装原型，并搭建配有压力和温度传感器的测试工装，验证设计性能。我还负责与供应商进行技术沟通，共同审核图纸，确认加工精度满足装配要求。",
     "Prototyping and supplier coordination": "原型制作与供应商协作",
@@ -319,7 +321,7 @@ const siteLanguage = (() => {
     "Mechanical System Engineer": "机械系统工程师",
     "Wireframe / DropLab, Toronto": "Wireframe / DropLab，多伦多",
     "Jul 2025 – Present": "2025 年 7 月至今",
-    "Design SOLO’s core mechanical module and enclosure. Develop, test and refine its microfluidic valves, pumps and manifolds.": "负责 SOLO 核心机械模块与外壳设计，开发、测试并优化微流控阀、泵和集成流路板。",
+    "Design the core mechanical module and enclosure of SOLO, a handheld diagnostic platform for DropLab’s client CLEU Diagnostics. Develop, test and refine its microfluidic valves, pumps and manifolds.": "为 DropLab 的客户 CLEU Diagnostics 设计手持式诊断平台 SOLO 的核心机械模块与外壳，负责微流控阀、泵和集成流路板的设计、测试与优化。",
     "Verify structural performance with FEA in Ansys and flow rates with CFD in OpenFOAM. Review flow fields in ParaView.": "使用 Ansys 进行有限元分析，验证结构性能。在 OpenFOAM 中进行流体仿真，核对流量是否达标，并用 ParaView 分析流场。",
     "Print parts using SLA and FDM, assemble prototypes and build test jigs with pressure and temperature sensors for automated seal, vacuum and cycle tests.": "用 SLA 和 FDM 打印零件并组装原型。搭建配有压力和温度传感器的工装，自动执行密封、真空和循环测试。",
     "Apply design for manufacturing and assembly (DFMA) throughout development. Serve as the engineering contact for suppliers on drawings, tolerances and bills of materials.": "在开发全程应用面向制造与装配的设计（DFMA），负责与供应商核对工程图、加工公差和物料清单。",
@@ -385,7 +387,7 @@ const siteLanguage = (() => {
     "degrees": "度",
     "millimetres": "毫米",
     "assets/knee-air.svg": "assets/knee-air-zh.svg",
-    "Danniel-Hu-CV.pdf?v=b9272fc": "Danniel-Hu-CV-zh.pdf?v=4807d58"
+    "Danniel-Hu-CV.pdf?v=5224e68": "Danniel-Hu-CV-zh.pdf?v=9de6ce3"
   }
   const button = document.querySelector('.language')
   const url = new URL(location.href)

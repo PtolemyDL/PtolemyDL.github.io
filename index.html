@@ -9,7 +9,7 @@
   <meta name="description" content="Danniel Hu, mechanical systems engineer in Toronto. Microfluidics, robotics, rapid prototyping and design verification through simulation and automated testing.">
   <link rel="icon" type="image/svg+xml" href="assets/star.svg">
   <link rel="stylesheet" href="style.css?v=5e14b6e">
-  <script src="locale.js?v=974f12c" defer></script>
+  <script src="locale.js?v=f393cd3" defer></script>
   <script src="portfolio.js?v=9eccfcd" defer></script>
   <link rel="stylesheet" href="knee.css">
   <script src="assets/knee.js" defer></script>
@@ -50,7 +50,7 @@
     </section>
     <div class="cover">
       <canvas role="img" aria-label="A star and orbit above a wave of blue dots" aria-describedby="disciplines">Star and orbit</canvas>
-      <p hidden id="disciplines">Mechanical Design, Finite Element Analysis, Computational Fluid Dynamics, Kinematic Analysis, Rapid Prototyping, Embedded Systems, Design Verification, Test Automation, AI-Assisted Engineering, Computational Design, Data Visualization, DFM &amp; DFA</p>
+      <p hidden id="disciplines">Mechanical Design, Microfluidic Design, Finite Element Analysis, Computational Fluid Dynamics, Kinematic Analysis, Rapid Prototyping, Embedded Systems, Design Verification, Test Automation, Computational Design, Data Visualization, DFM &amp; DFA</p>
       <template id="motion-control">
         <button class="motion" type="button" aria-label="Pause animation">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path d="M4 2l10 6-10 6z"/></svg>
@@ -66,10 +66,10 @@
         </figure>
         <div class="practice-copy">
           <p>I work as a mechanical systems engineer at <a href="https://wireframe.is/">Wireframe</a> and the engineering design firm <a href="https://droplab.co/">DropLab</a>. For our client <a href="https://www.cleudx.com/">CLEU Diagnostics</a>, I design the core mechanical module and enclosure of SOLO, a handheld diagnostic platform. I also develop, test and refine its microfluidic valves, pumps and manifolds.</p>
-          <p>I use AI to build interactive 2D simulations for design verification. For a valve, I can quickly check whether the predicted flow rate stays within specification as inlet pressure changes.</p>
-          <p>I print and assemble prototypes, then test them on jigs I build with pressure and temperature sensors. As the engineering contact for our suppliers, I review drawings with them and confirm they can hold the required tolerances.</p>
+          <p>For design verification, I use interactive 2D simulations to check valve flow against specifications at different inlet pressures. I print and assemble prototypes, then test them on jigs I build with pressure and temperature sensors.</p>
+          <p>I compare pressure traces across test cycles to assess seal durability and decide what to revise. As the engineering contact for suppliers, I review drawings with them and confirm they can hold critical tolerances.</p>
           <details id="process"><summary>Prototyping and supplier coordination</summary><p>I apply design for manufacturing and assembly (DFMA) from the first CAD model. I choose SLA or FDM printing based on part size and use the printed parts to check fit, clearances and assembly sequence. I review manufacturing constraints with suppliers and update drawings and bills of materials as the design evolves.</p></details>
-          <details id="stack"><summary>Design verification and engineering tools</summary><p>I use finite element analysis (FEA) in Ansys to check structural performance. I run computational fluid dynamics (CFD) simulations in OpenFOAM to check flow rates against specifications and inspect the flow fields in ParaView.</p><p>With AI, I develop Python test scripts and web apps to compare waveforms, inspect 3D assemblies and document results. For quality assurance (QA), I compare pressure traces over repeated cycles to assess the durability of different seal designs.</p><p>My other tools include SolidWorks and Fusion 360 for mechanical design, MATLAB and Simulink for system modelling, KiCad for PCB layout and Swift for iOS and watchOS development.</p></details>
+          <details id="stack"><summary>Design verification and engineering tools</summary><p>I use finite element analysis (FEA) in Ansys to check structural performance. I run computational fluid dynamics (CFD) simulations in OpenFOAM to check flow rates against specifications and inspect the flow fields in ParaView.</p><p>I write Python scripts to automate quality assurance (QA) tests and build web apps to inspect 3D assemblies, compare waveforms and document results. I use AI to help update models and scripts between design iterations, then check the results against raw measurements.</p><p>My other tools include SolidWorks and Fusion 360 for mechanical design, MATLAB and Simulink for system modelling, KiCad for PCB layout and Swift for iOS and watchOS development.</p></details>
           <details><summary>Education</summary><p>I hold a BASc in Mechanical Engineering from the University of Waterloo and an MEng in Biomedical Engineering from the University of Toronto.</p></details>
           <details id="name"><summary>The star and orbit</summary><p>The star and orbit represent the two images in my Chinese name, a star and the cosmos.</p></details>
           <a class="button" href="#cv">View my CV</a>
@@ -461,7 +461,7 @@
     <div class="cv-document">
       <div class="cv-controls">
         <a class="back-link" href="#top">← Home</a>
-        <a class="button primary" href="Danniel-Hu-CV.pdf?v=5224e68" download>Download CV (PDF)</a>
+        <a class="button primary" href="Danniel-Hu-CV.pdf?v=79142d4" download>Download CV (PDF)</a>
       </div>
       <header class="cv-header">
         <h1>Danniel Hu</h1>
@@ -474,16 +474,7 @@
         <p class="cv-summary">I design mechanical and microfluidic systems and verify their performance through simulation and bench testing. I build test fixtures and software to compare predictions with measurements.</p>
       </header>
 
-      <section class="cv-section cv-workflow">
-        <h2>AI-assisted engineering</h2>
-        <div>
-          <p><strong>Design verification.</strong> Used AI-assisted 2D simulations to check predicted performance against design requirements. Modelled 129 operating conditions in ngspice and built web apps to compare waveforms and inspect 3D assemblies.</p>
-          <p><strong>Testing and documentation.</strong> Translated simulated failures into bench tests with expected readings and acceptance criteria. Built a web app to record measurements and results alongside each test step.</p>
-          <p><strong>Tool access and verification.</strong> Defined Model Context Protocol (MCP) rules for AI access to engineering tools. Wrote instructions for checking plots against raw data, running independent tests and documenting results.</p>
-        </div>
-      </section>
-
-      <section class="cv-section">
+        <section class="cv-section">
         <h2>Experience</h2>
         <div class="cv-list">
           <article>
@@ -492,8 +483,8 @@
             <ul>
               <li>Design the core mechanical module and enclosure of SOLO, a handheld diagnostic platform for DropLab’s client CLEU Diagnostics. Develop, test and refine its microfluidic valves, pumps and manifolds.</li>
               <li>Verify structural performance with FEA in Ansys and flow rates with CFD in OpenFOAM. Review flow fields in ParaView.</li>
-              <li>Print parts using SLA and FDM, assemble prototypes and build test jigs with pressure and temperature sensors for automated seal, vacuum and cycle tests.</li>
-              <li>Apply design for manufacturing and assembly (DFMA) throughout development. Serve as the engineering contact for suppliers on drawings, tolerances and bills of materials.</li>
+              <li>Print and assemble SLA and FDM prototypes. Build jigs with pressure and temperature sensors for automated seal, vacuum and cycle tests. Use pressure traces to assess seal durability.</li>
+              <li>Apply design for manufacturing and assembly (DFMA) throughout development. Review drawings and bills of materials with suppliers and confirm they can meet critical tolerances.</li>
             </ul>
           </article>
           <article>
@@ -523,7 +514,16 @@
         </div>
       </section>
 
-      <div class="cv-continuation">Danniel Hu <span>Mechanical &amp; Biomedical Engineer</span></div>
+      <section class="cv-section cv-workflow">
+        <h2>Engineering workflow</h2>
+        <div>
+          <p><strong>Design iteration.</strong> Checked assembly clearances and revised CAD models using prototype measurements and supplier feedback. Updated test scripts with AI assistance and checked results against raw data.</p>
+          <p><strong>Design verification.</strong> Checked performance against design requirements with interactive 2D simulations. Modelled 129 operating conditions in ngspice and developed a web app to compare waveforms.</p>
+          <p><strong>Testing and documentation.</strong> Designed bench tests and defined acceptance criteria for failure modes identified in simulation. Built a web app to record measurements and results at each test step.</p>
+        </div>
+      </section>
+
+    <div class="cv-continuation">Danniel Hu <span>Mechanical &amp; Biomedical Engineer</span></div>
       <section class="cv-section">
         <h2>Selected projects</h2>
         <div class="cv-list">
@@ -546,7 +546,7 @@
           <div><dt>Design verification</dt><dd>Ansys (FEA), OpenFOAM (CFD), ParaView, MATLAB, Simulink, ngspice</dd></div>
           <div><dt>Prototyping</dt><dd>FDM and SLA printing, CNC machining, turning, laser cutting</dd></div>
           <div><dt>Electronics and testing</dt><dd>Arduino, Raspberry Pi, ESP32, sensors, motor drivers, oscilloscopes</dd></div>
-          <div><dt>AI integration</dt><dd>Interactive 2D simulation, test automation, MCP access rules, data verification</dd></div>
+          <div><dt>Automation</dt><dd>Python test scripts, custom Model Context Protocol (MCP) access rules</dd></div>
           <div><dt>Software</dt><dd>Python, Swift, JavaScript, C/C++, SQL, Git, TensorFlow, PyTorch</dd></div>
           <div><dt>Design controls</dt><dd>ISO 13485, ISO 10993, risk management, DHF and DMR documentation</dd></div>
         </dl>
